@@ -6,9 +6,9 @@
 board=$(cat /tmp/sysinfo/board_name 2>/dev/null)
 case "$board" in
 	tianyi,tyfca1*)
-		# RTL9607DM: CPLL VCO steps above 1000 MHz are unstable on this SoC.
-		# 900 MHz keeps margin while staying close to the validated ceiling.
-		recommended=900000
+		# RTL9607DM: CPLL VCO steps above 1000 MHz are unstable, and some
+		# lower-bin units hard-lock at 900 MHz. Match 93-rtl9617c-cpu-default.
+		recommended=700000
 		;;
 	*)
 		recommended=1000000
@@ -18,7 +18,7 @@ esac
 # Also emit the stable recommendation on upgrades where system.cpu already
 # exists from an older image. Kept in its own section so the LuCI form for
 # system.cpu never rewrites it.
-if [ -z "$(uci -q get system.cpu_defaults.frequency)" ]; then
+if [ "$(uci -q get system.cpu_defaults.frequency)" != "$recommended" ]; then
 	uci -q set system.cpu_defaults=cpu_defaults
 	uci -q set system.cpu_defaults.frequency="$recommended"
 	uci -q commit system
