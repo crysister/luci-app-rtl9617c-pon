@@ -11,8 +11,8 @@ msgstr ""
 
 msgid "\"Fixed Frequency (userspace)\" locks all cores at the board-recommended %s for stable operation."
 msgstr "「固定频率 (userspace)」将全部核心锁定在本机型推荐频点 %s，保证稳定运行。"
-msgid "\"Dynamic (schedutil)\" scales frequency by live load; \"Performance (performance)\" locks at this board's hardware maximum (%s)."
-msgstr "「动态调频 (schedutil)」按实时负载自动升降频；「性能模式 (performance)」锁定本机型硬件最高频点（%s）。"
+msgid "\"Dynamic (schedutil)\" scales frequency by live load; \"Performance (performance)\" uses the highest supported frequency up to 1200 MHz (%s)."
+msgstr "「动态调频 (schedutil)」按实时负载自动升降频；「性能模式 (performance)」使用不超过 1200 MHz 的最高可用频点（%s）。"
 msgid "%d OPP steps supported (%s ~ %s) · %d governors available%s."
 msgstr "硬件支持 %d 档 OPP（%s ~ %s）· 可选 %d 种策略%s。"
 msgid "%d flows"
@@ -671,8 +671,8 @@ msgid "Pending Apply"
 msgstr "待应用"
 msgid "Performance (performance)"
 msgstr "性能模式 (performance)"
-msgid "Performance (performance, locked at hardware max %s)"
-msgstr "性能模式 (performance，锁定硬件最高频 %s)"
+msgid "Performance (performance, locked at %s)"
+msgstr "性能模式 (performance，锁定 %s)"
 msgid "Physical Ports & Cumulative Traffic"
 msgstr "物理端口与累计流量"
 msgid "Physical interfaces allow max_mtu (%s, Baby Jumbo ready). Set PON/WAN MTU to 1508 (PPPoE 1500) in Internet or Interfaces."
@@ -1367,3 +1367,51 @@ msgid "Authentication Failed: %s"
 msgstr "认证未通过：%s"
 msgid "Last Auth Failed: %s"
 msgstr "上次认证未通过：%s"
+
+msgid "Temporary setting"
+msgstr "临时应用"
+
+msgid "Startup settings are unchanged. Restore them manually or reboot."
+msgstr "启动设置未改变。可手动恢复，也可重启恢复。"
+
+msgid "Try the selected frequency before saving it."
+msgstr "请先临时应用所选频率，确认运行稳定后再保存。"
+
+msgid "Save %s as the startup frequency? An unstable setting can prevent booting."
+msgstr "将 %s 保存为启动频率？若频率不稳定，重启后也可能无法进入系统。"
+
+msgid "Save cancelled. Startup settings are unchanged."
+msgstr "已取消保存，启动设置未改变。"
+
+msgid "Restore startup settings"
+msgstr "恢复启动设置"
+
+msgid "Select a fixed frequency above %s."
+msgstr "请选择高于 %s 的固定频率。"
+
+msgid "Frequency change failed. Check the current frequency and system log."
+msgstr "频率切换失败，请检查当前频率与系统日志。"
+
+msgid "Testing %s"
+msgstr "正在试用 %s"
+
+msgid "Try %s"
+msgstr "试用 %s"
+
+msgid "A trial does not change startup settings."
+msgstr "临时应用不会更改启动设置。"
+
+msgid "Once stable, use Save & Apply to set the startup frequency."
+msgstr "运行稳定后，点“保存并应用”设为启动频率。"
+
+msgid " · Startup %s"
+msgstr " · 启动 %s"
+
+msgid "Try now at %s"
+msgstr "临时应用 %s"
+
+msgid "Performance mode immediately selects %s, above the recommended frequency. An unstable frequency can prevent booting. Save anyway?"
+msgstr "性能模式会直接升至 %s，超过推荐频率。频率不稳定可能导致无法启动。仍要保存吗？"
+
+msgid "Dynamic scaling may reach %s under load, above the recommended frequency. An unstable frequency can cause a crash. Save anyway?"
+msgstr "动态调频在高负载下可能升至 %s，超过推荐频率。频率不稳定可能导致死机。仍要保存吗？"

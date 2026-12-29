@@ -36,6 +36,17 @@ function read_vsfc() {
 
 return {
 	'luci.rtl9617c-system': {
+		trial: {
+			args: { khz: 0 },
+			call: function(req) {
+				return { ok: system(['/etc/init.d/rtl9617c-cpu', 'trial', sprintf('%d', req.args.khz)]) == 0 };
+			}
+		},
+		restore: {
+			call: function() {
+				return { ok: system(['/etc/init.d/rtl9617c-cpu', 'reload']) == 0 };
+			}
+		},
 		status: {
 			call: function() {
 				let temperature = null;

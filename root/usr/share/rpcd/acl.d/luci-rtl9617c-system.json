@@ -12,6 +12,9 @@
       ]
     },
     "write": {
+      "ubus": {
+        "luci.rtl9617c-system": [ "trial", "restore" ]
+      },
       "uci": [
         "system"
       ]

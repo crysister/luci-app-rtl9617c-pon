@@ -23,9 +23,20 @@ is_uint() {
 	esac
 }
 
+extra_command "trial" "Apply a supported fixed frequency without saving (kHz)"
+trial() {
+	local recommended
+	config_load system
+	config_get recommended cpu_defaults frequency
+	is_uint "$recommended" && [ "$recommended" -gt 0 ] || return 1
+	is_uint "$1" && [ "$1" -gt "$recommended" ] || return 1
+	[ -d "$POLICY" ] || return 1
+	apply "$1"
+}
+
 apply() {
 	local governor frequency min_freq max_freq available avail_gov
-	local hw_min hw_max current
+	local hw_min hw_max current step
 
 	[ -d "$POLICY" ] || return 0
 
@@ -34,6 +45,11 @@ apply() {
 	config_get frequency cpu frequency
 	config_get min_freq cpu min_freq
 	config_get max_freq cpu max_freq
+
+	if [ -n "${1:-}" ]; then
+		governor=userspace
+		frequency="$1"
+	fi
 
 	# No board-specific fallback lives here: the uci-default is the single
 	# source of truth. Re-run it if an older image left system.cpu empty.
@@ -92,12 +108,27 @@ apply() {
 		[ -n "$hw_max" ] && printf '%s\n' "$hw_max" > "$POLICY/scaling_max_freq" 2>/dev/null
 		printf '%s\n' "$frequency" > "$POLICY/scaling_setspeed" || return 1
 
-		read -r current < "$POLICY/cpuinfo_cur_freq" || return 1
+		read -r current 2>/dev/null < "$POLICY/cpuinfo_cur_freq" ||
+			read -r current < "$POLICY/scaling_cur_freq" || return 1
 		[ "$current" = "$frequency" ] || {
 			logger -t rtl9617c-cpu "requested $frequency kHz, running $current kHz"
 			return 1
 		}
 		return 0
+	fi
+
+	# Performance has no range controls. Ignore stale dynamic limits and
+	# clamp before switching governors, including when restoring at boot.
+	if [ "$governor" = performance ]; then
+		min_freq="$hw_min"
+		max_freq=0
+		for step in $available; do
+			is_uint "$step" || continue
+			if [ "$step" -le 1200000 ] && [ "$step" -gt "$max_freq" ]; then
+				max_freq="$step"
+			fi
+		done
+		[ "$max_freq" -gt 0 ] || return 1
 	fi
 
 	if [ -n "$min_freq" ] && ! freq_in_list "$min_freq" "$available"; then
